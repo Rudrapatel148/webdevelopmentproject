@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restock | Stockit</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css"><link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main class="container pb-5">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div><h1>Restock</h1><p class="mb-0 text-secondary">Review suggested orders before contacting suppliers.</p></div>
+<div class="d-flex gap-2"><a class="btn btn-outline-primary" href="/restock">Refresh</a>
+<form sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/restock/sync}">
+<button class="btn btn-primary">Sync inventory</button></form></div>
+</div>
+<div th:if="${report == null}" class="alert alert-warning" role="alert">
+<strong>Stock monitor unavailable.</strong> Inventory still works. Start the monitor on port 8081 and refresh this page.
+</div>
+<section th:if="${report != null}">
+<div class="row g-3 mb-4">
+<div class="col-sm-4"><div class="card p-4">Products tracked<strong class="fs-2" th:text="${report.tracked}"></strong></div></div>
+<div class="col-sm-4"><div class="card p-4">Low stock<strong class="fs-2 text-danger" th:text="${report.alerts.size()}"></strong></div></div>
+<div class="col-sm-4"><div class="card p-4">Units to order<strong class="fs-2 text-primary" th:text="${report.units}"></strong></div></div>
+</div>
+<div class="card overflow-hidden"><div class="table-responsive">
+<table class="table align-middle mb-0"><thead><tr><th>Product</th><th>SKU</th><th>On hand</th><th>Reorder level</th><th>Suggested order</th></tr></thead>
+<tbody><tr th:each="a : ${report.alerts}">
+<td th:text="${a.name}"></td><td th:text="${a.sku}"></td><td th:text="${a.quantity}"></td>
+<td th:text="${a.reorderLevel}"></td><td class="fw-bold" th:text="${a.orderUnits}"></td></tr>
+<tr th:if="${report.alerts.isEmpty()}"><td colspan="5" class="text-center py-4">No products need restocking.</td></tr>
+</tbody></table></div></div>
+<p class="text-secondary mt-3">At or below the reorder level, order enough to reach twice that level, with a minimum target of one unit.</p>
+</section>
+<a href="/products">Back to inventory</a>
+</main><script src="/css/bootstrap.bundle.min.js"></script></body></html>

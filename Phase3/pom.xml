@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ca.college</groupId>
+  <artifactId>stockit</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <build><plugins><plugin><artifactId>maven-clean-plugin</artifactId><version>3.3.2</version></plugin></plugins></build>
+  <modules>
+    <module>monitor</module>
+    <module>web</module>
+  </modules>
+</project>
